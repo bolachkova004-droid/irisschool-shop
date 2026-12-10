@@ -3,68 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>IrisSchool — игры и уроки</title>
+<title>Iris Bot — игры и уроки</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#121014; --ink2:#1b181d; --line:#2e2930; --milk:#efe8df; --dim:#a69d97;
-    --wine:#7c2b3a; --wine2:#a33a4f; --rose:#d7a9ad; --ice:#a9c3d6;
-    --serif:"Cormorant Garamond", Georgia, serif; --sans:"Manrope", system-ui, sans-serif;
+    --olive:#7a824f; --olive-d:#666e41; --olive-dd:#545b35;
+    --pink:#d49b99; --pink-l:#ecc5c2; --white:#fffbfb;
+    --sans:"Archivo", "Helvetica Neue", Arial, sans-serif;
+    --script:"Mrs Saint Delafield", "Snell Roundhand", cursive;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{background:var(--ink);color:var(--milk);font-family:var(--sans);-webkit-font-smoothing:antialiased}
-  body{min-height:100vh;padding:0 0 calc(40px + env(safe-area-inset-bottom))}
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  .wrap{max-width:560px;margin:0 auto;padding:0 20px}
+  html,body{background:var(--olive);color:var(--white);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  body{min-height:100vh;overflow-x:hidden;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 
-  header{padding:34px 0 22px;border-bottom:1px solid var(--line)}
-  .kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ice)}
-  h1{font-family:var(--serif);font-weight:500;font-size:44px;line-height:1;margin:12px 0 10px;letter-spacing:-.01em}
-  h1 em{color:var(--rose);font-style:italic}
-  .lead{color:var(--dim);font-size:14px;line-height:1.55;max-width:34ch}
+  /* падающие розовые точки — новогодний «снег» */
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:0 22px}
 
-  nav{position:sticky;top:0;z-index:5;background:linear-gradient(var(--ink) 75%,transparent);padding:14px 0 18px;display:flex;gap:22px}
-  nav button{background:none;border:0;color:var(--dim);font:600 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:6px 0;border-bottom:1.5px solid transparent;cursor:pointer}
-  nav button.on{color:var(--milk);border-color:var(--wine2)}
+  /* шапка */
+  header{min-height:46vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 0 20px}
+  .logo{position:relative;display:inline-block;line-height:.8}
+  .logo b{font-weight:900;font-size:clamp(84px,26vw,124px);letter-spacing:-.04em}
+  .logo i{position:absolute;right:-.62em;bottom:-.2em;font-family:var(--script);font-style:normal;font-weight:400;color:var(--pink);font-size:clamp(54px,16vw,80px);transform:rotate(-6deg)}
+  .cursor{position:absolute;left:44%;bottom:-.55em;width:30px;animation:tap 2.4s ease-in-out infinite}
+  @keyframes tap{0%,70%,100%{transform:translate(0,0)}80%{transform:translate(2px,4px)}}
+  .season{margin-top:46px;font-family:var(--script);color:var(--pink-l);font-size:34px;line-height:1}
+  .lead{margin-top:14px;font-size:15px;line-height:1.5;font-weight:500;max-width:30ch;opacity:.95}
+
+  /* вкладки */
+  nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:12px 0 14px;background:linear-gradient(var(--olive) 70%,transparent)}
+  nav button{flex:1;appearance:none;border:1.5px solid var(--white);background:transparent;color:var(--white);font:700 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:11px 0;border-radius:999px;cursor:pointer;transition:.2s}
+  nav button.on{background:var(--white);color:var(--olive-dd)}
 
   section{display:none} section.on{display:block}
-  .intro{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--rose);margin:2px 0 6px}
 
-  .file{position:relative;padding:22px 0 24px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:0 14px}
-  .no{font-family:var(--serif);font-size:15px;color:var(--ice);padding-top:6px;letter-spacing:.04em}
-  .tag{display:inline-block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:3px 7px;border:1px solid var(--line);color:var(--dim);margin-bottom:8px}
-  .tag.free{border-color:var(--ice);color:var(--ice)}
-  .tag.ru{border-color:var(--rose);color:var(--rose);margin-left:6px}
-  h2{font-family:var(--serif);font-weight:600;font-size:27px;line-height:1.08;margin-bottom:8px}
-  .desc{color:#cfc6bf;font-size:14px;line-height:1.55}
-  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
-  .price{font-family:var(--serif);font-size:24px}
-  .price small{font-family:var(--sans);font-size:12px;color:var(--dim);margin-left:4px}
-  .btn{appearance:none;border:0;cursor:pointer;font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:13px 18px;color:var(--milk);background:var(--wine);transition:background .2s}
-  .btn:active{background:var(--wine2)}
-  .btn.ghost{background:transparent;border:1px solid var(--ice);color:var(--ice)}
+  /* карточки */
+  .card{position:relative;margin-top:14px;padding:22px 20px 20px;background:var(--olive-d);border-radius:22px;overflow:hidden}
+  .card.free{background:var(--white);color:var(--olive-dd)}
+  .card .dot{position:absolute;width:64px;height:64px;border-radius:50%;background:var(--pink);opacity:.35;right:-18px;top:-18px}
+  .card.free .dot{opacity:.55}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .tag{font:700 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(255,251,251,.14)}
+  .card.free .tag{background:var(--pink-l);color:var(--olive-dd)}
+  .tag.ru{background:var(--pink);color:var(--white)}
+  h2{font-weight:900;font-size:27px;line-height:1.02;letter-spacing:-.02em}
+  .sub{display:block;font-family:var(--script);font-weight:400;color:var(--pink);font-size:30px;letter-spacing:0;margin-top:2px;line-height:1}
+  .desc{margin-top:10px;font-size:14px;line-height:1.5;font-weight:500;opacity:.92}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+  .price{font-weight:900;font-size:24px;letter-spacing:-.02em}
+  .price small{font-weight:500;font-size:12px;opacity:.75;margin-left:5px;letter-spacing:0}
+  .btn{appearance:none;border:0;cursor:pointer;font:700 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:13px 20px;border-radius:999px;background:var(--white);color:var(--olive-dd);transition:transform .15s}
+  .btn:active{transform:scale(.96)}
+  .card.free .btn{background:var(--olive);color:var(--white)}
 
-  .note{margin:26px 0 0;padding:18px;border-left:2px solid var(--wine2);background:var(--ink2);font-size:13px;line-height:1.6;color:#cfc6bf}
-  .note b{color:var(--milk);font-weight:600}
-  .empty{padding:40px 0;font-family:var(--serif);font-size:22px;font-style:italic;color:var(--dim);line-height:1.3}
-  footer{margin-top:34px;font-size:12px;color:var(--dim);text-align:center}
-  footer a{color:var(--ice);text-decoration:none}
+  .note{margin-top:26px;padding:20px;border:1.5px dashed var(--pink-l);border-radius:22px;font-size:14px;line-height:1.55;font-weight:500}
+  .note .s{font-family:var(--script);color:var(--pink-l);font-size:30px;display:block;line-height:1;margin-bottom:6px}
+  .empty{margin-top:30px;text-align:center;padding:40px 10px}
+  .empty .s{font-family:var(--script);color:var(--pink-l);font-size:44px;line-height:1}
+  .empty p{margin-top:12px;font-weight:500;font-size:15px;line-height:1.5}
+  footer{margin-top:30px;text-align:center;font-size:13px;font-weight:500}
+  footer a{color:var(--white);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:3px}
 
-  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;transition:.3s;background:var(--milk);color:var(--ink);font-size:13px;padding:12px 16px;max-width:90vw;text-align:center;pointer-events:none}
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;transition:.3s;background:var(--white);color:var(--olive-dd);font:600 13px var(--sans);padding:12px 18px;border-radius:999px;max-width:90vw;text-align:center;pointer-events:none;z-index:10}
   .toast.show{opacity:1;transform:translate(-50%,0)}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media (prefers-reduced-motion:reduce){.cursor{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
+<canvas id="snow"></canvas>
 <div class="wrap">
   <header>
-    <div class="kicker">IrisSchoolbyIrene · Ирина Болачкова</div>
-    <h1>Английский <em>без занудства</em></h1>
-    <p class="lead">Детективные игры, в которых язык нужен, чтобы раскрыть дело. И уроки, на которых вы начинаете говорить с первого месяца.</p>
+    <div class="logo">
+      <b>Iris</b><i>Bot</i>
+      <svg class="cursor" viewBox="0 0 16 18" aria-hidden="true" shape-rendering="crispEdges">
+        <path fill="#fff" stroke="#222" stroke-width="1" d="M5 1h2v6h1V5h2v2h1V6h2v2h1v6h-1v2h-1v1H5v-1H4v-1H3v-1H2v-2H1V9h2v1h1V1h1z"/>
+      </svg>
+    </div>
+    <div class="season">с Новым годом</div>
+    <p class="lead">Детективные игры на английском и уроки, где вы начинаете говорить с первого месяца. Английский без занудства.</p>
   </header>
 
   <nav>
@@ -76,11 +95,12 @@
   <section id="games" class="on"></section>
   <section id="lessons"></section>
   <section id="materials">
-    <p class="empty">Здесь скоро появятся шпаргалки, гайды и подборки для занятий между уроками.</p>
+    <div class="empty"><div class="s">скоро</div><p>Здесь появятся шпаргалки, гайды и подборки для занятий между уроками.</p></div>
   </section>
 
   <div class="note" id="howto">
-    <b>Как купить.</b> Нажмите «Купить» — откроется чат со мной. Напишите, что выбрали, я пришлю реквизиты для перевода, а после оплаты — ссылку на игру или время урока.
+    <span class="s">как купить</span>
+    Нажмите «Купить» — откроется чат со мной. Напишите, что выбрали: я пришлю реквизиты, а после оплаты — ссылку на игру или время урока.
   </div>
 
   <footer>Вопросы — <a href="#" id="contact">@irabolachkova</a></footer>
@@ -103,35 +123,33 @@ const GAMES = [
 ];
 
 const LESSONS = [
-  { title:"Пробный индивидуальный урок", desc:"60 минут один на один. Познакомимся, поймём ваш уровень и цель.", price:2000 },
+  { title:"Пробный урок", sub:"один на один", desc:"60 минут. Познакомимся, поймём ваш уровень и цель.", price:2000 },
   { title:"8 индивидуальных уроков", desc:"Системная программа по современному учебнику на интерактивной платформе, игры — в дополнение.", price:14400, unit:"пакет" },
-  { title:"8 парных уроков", desc:"Вдвоём с другом, партнёром или коллегой. Цена за двоих.", price:15500, unit:"за двоих" },
-  { title:"Мини-группа, 8 занятий", desc:"Небольшая группа и много разговорной практики.", price:6800, unit:"с человека" },
+  { title:"8 парных уроков", desc:"Вдвоём с другом, партнёром или коллегой.", price:15500, unit:"за двоих" },
+  { title:"Мини-группа", sub:"8 занятий", desc:"Небольшая группа и много разговорной практики.", price:6800, unit:"с человека" },
 ];
 
 const tg = window.Telegram && Telegram.WebApp;
-if (tg) { tg.ready(); tg.expand(); try{ tg.setHeaderColor("#121014"); tg.setBackgroundColor("#121014"); }catch(e){} }
+if (tg) { tg.ready(); tg.expand(); try{ tg.setHeaderColor("#7a824f"); tg.setBackgroundColor("#7a824f"); }catch(e){} }
 
 const rub = n => n.toLocaleString("ru-RU").replace(/ /g," ");
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function render(list, el, kind){
-  el.insertAdjacentHTML("beforeend", list.map((it,i)=>{
+  el.insertAdjacentHTML("beforeend", list.map(it=>{
     const free = it.price === 0;
-    const tags = (free ? `<span class="tag free">бесплатно</span>` : `<span class="tag">${kind==="games"?"дело":"урок"}</span>`)
+    const tags = (free ? `<span class="tag">бесплатно</span>` : `<span class="tag">${kind==="games"?"игра":"урок"}</span>`)
                + (it.ru ? `<span class="tag ru">на русском</span>` : "");
     const action = free
-      ? `<button class="btn ghost" data-open="${esc(it.url)}">Играть</button>`
+      ? `<button class="btn" data-open="${esc(it.url)}">Играть</button>`
       : `<button class="btn" data-buy="${esc(it.title)}">${kind==="games"?"Купить":"Записаться"}</button>`;
     const price = free ? `<span class="price">0 ₽</span>` : `<span class="price">${rub(it.price)} ₽${it.unit?`<small>${it.unit}</small>`:""}</span>`;
-    return `<article class="file">
-      <div class="no">№ ${String(i+1).padStart(2,"0")}</div>
-      <div>
-        ${tags}
-        <h2>${esc(it.title)}${it.sub?`<br><em style="font-weight:500;font-size:20px;color:var(--rose)">${esc(it.sub)}</em>`:""}</h2>
-        <p class="desc">${esc(it.desc)}</p>
-        <div class="row">${price}${action}</div>
-      </div>
+    return `<article class="card${free?" free":""}">
+      <span class="dot"></span>
+      <div class="tags">${tags}</div>
+      <h2>${esc(it.title)}${it.sub?`<span class="sub">${esc(it.sub)}</span>`:""}</h2>
+      <p class="desc">${esc(it.desc)}</p>
+      <div class="row">${price}${action}</div>
     </article>`;
   }).join(""));
 }
@@ -139,7 +157,6 @@ render(GAMES, document.getElementById("games"), "games");
 render(LESSONS, document.getElementById("lessons"), "lessons");
 
 function toast(t){ const el=document.getElementById("toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("show"),3200); }
-
 function openChat(text){
   const url = `https://t.me/${CONTACT}?text=${encodeURIComponent(text)}`;
   if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, "_blank");
@@ -151,17 +168,37 @@ document.addEventListener("click", e=>{
     document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on", x===b));
     document.querySelectorAll("section").forEach(s=>s.classList.toggle("on", s.id===b.dataset.tab));
     document.getElementById("howto").style.display = b.dataset.tab==="materials" ? "none" : "";
-    window.scrollTo({top:0});
   }
   if (b.dataset.open){ tg && tg.openLink ? tg.openLink(b.dataset.open) : window.open(b.dataset.open,"_blank"); }
   if (b.dataset.buy){
     const msg = `Здравствуйте! Хочу купить: ${b.dataset.buy}`;
     try{ navigator.clipboard && navigator.clipboard.writeText(msg); }catch(_){}
-    toast("Открываю чат с Ириной — напишите, что выбрали");
+    toast("Открываю чат с Ириной");
     setTimeout(()=>openChat(msg), 400);
   }
   if (b.id==="contact"){ e.preventDefault(); openChat("Здравствуйте!"); }
 });
+
+// снег из розовых точек
+(function(){
+  const c=document.getElementById("snow"), x=c.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W,H,dots=[];
+  function size(){ const d=devicePixelRatio||1; W=innerWidth; H=innerHeight; c.width=W*d; c.height=H*d; c.style.width=W+"px"; c.style.height=H+"px"; x.setTransform(d,0,0,d,0,0); }
+  size(); addEventListener("resize", size);
+  const n = Math.round(Math.min(26, W/16));
+  for(let i=0;i<n;i++) dots.push({x:Math.random()*W, y:Math.random()*H, r:5+Math.random()*7, v:.25+Math.random()*.45, w:Math.random()*6.28, a:.55+Math.random()*.4});
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for(const d of dots){
+      if(!still){ d.y+=d.v; d.w+=.01; if(d.y-d.r>H){ d.y=-d.r; d.x=Math.random()*W; } }
+      x.globalAlpha=d.a; x.fillStyle="#d49b99";
+      x.beginPath(); x.arc(d.x+Math.sin(d.w)*8, d.y, d.r, 0, 6.283); x.fill();
+    }
+    if(!still) requestAnimationFrame(draw);
+  }
+  draw();
+})();
 </script>
 </body>
 </html>
