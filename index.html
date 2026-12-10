@@ -59,6 +59,27 @@
   .btn:active{transform:scale(.96)}
   .card.free .btn{background:var(--olive);color:var(--white)}
 
+
+  .gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:-6px -20px 16px;padding:0 20px;scrollbar-width:none}
+  .gal::-webkit-scrollbar{display:none}
+  .gal img{flex:0 0 86%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;scroll-snap-align:center;background:var(--olive-dd);cursor:zoom-in}
+  .gal img:only-child{flex-basis:100%}
+  .gal.portraits img{flex:0 0 38%;aspect-ratio:3/4}
+  .hook{margin-top:10px;font-weight:700;font-size:16px;line-height:1.35}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .fact{font:600 12px var(--sans);padding:6px 10px;border-radius:10px;background:rgba(255,251,251,.12)}
+  .card.free .fact{background:rgba(84,91,53,.09)}
+  .more{display:none}
+  .card.open .more{display:block}
+  .more p{margin-top:10px;font-size:14px;line-height:1.55;font-weight:500;opacity:.92}
+  .more ul{margin:10px 0 0 0;list-style:none}
+  .more li{position:relative;padding-left:18px;margin-top:7px;font-size:14px;line-height:1.45;font-weight:500}
+  .more li::before{content:"";position:absolute;left:2px;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--pink)}
+  .toggle{appearance:none;border:0;background:none;color:inherit;font:700 13px var(--sans);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:3px;margin-top:12px;cursor:pointer;padding:0}
+  .viewer{position:fixed;inset:0;z-index:20;background:rgba(30,33,18,.94);display:none;align-items:center;justify-content:center;padding:16px}
+  .viewer.on{display:flex}
+  .viewer img{max-width:100%;max-height:88vh;border-radius:14px}
+
   .note{margin-top:26px;padding:20px;border:1.5px dashed var(--pink-l);border-radius:22px;font-size:14px;line-height:1.55;font-weight:500}
   .note .s{font-family:var(--script);color:var(--pink-l);font-size:30px;display:block;line-height:1;margin-bottom:6px}
   .empty{margin-top:30px;text-align:center;padding:40px 10px}
@@ -83,7 +104,7 @@
       </svg>
     </div>
     <div class="season">с Новым годом</div>
-    <p class="lead">Детективные игры на английском и уроки, где вы начинаете говорить с первого месяца. Английский без занудства.</p>
+    <p class="lead">Детективы, в которые невозможно не втянуться, — на английском и на русском. И уроки, где вы начинаете говорить с первого месяца.</p>
   </header>
 
   <nav>
@@ -106,27 +127,74 @@
   <footer>Вопросы — <a href="#" id="contact">@irabolachkova</a></footer>
 </div>
 <div class="toast" id="toast"></div>
+<div class="viewer" id="viewer"><img alt=""></div>
 
 <script>
 const CONTACT = "irabolachkova";
 
 // Бесплатные игры — со ссылкой. Платные — БЕЗ ссылки: её присылает Ирина после оплаты.
 const GAMES = [
-  { title:"Последний сеанс", sub:"детектив на двоих", desc:"Камерный детектив для двух игроков: дело № 07–11 в горном кинотеатре «Маяк». Зовите напарника.", price:0, ru:true,
-    url:"https://posledniy-seans-mayak.irabolachkova.chatgpt.site" },
-  { title:"The Ravenhill Case", desc:"Старинный особняк, пропавшая наследница, улики и подозреваемые — и всё на английском.", price:0,
-    url:"https://bolachkova004-droid.github.io/ravenhill-case-final/" },
-  { title:"Evervale", desc:"В квартире 17 нашли женщину, которой по документам никогда не существовало. Вы — архивист: осматриваете комнаты, читаете записки и решаете, кому верить.", price:490 },
-  { title:"Лисья Гавань", sub:"письма без подписи", desc:"Point-and-click детектив: анонимные письма и тайны маленького портового городка.", price:590 },
-  { title:"Истории в дорогу", desc:"Сборник детективных и мистических историй: многоглавные сюжеты и point-and-click квест. Играется с телефона, планшета или компьютера, даже без интернета.", price:690 },
-  { title:"Linguapolis Life", desc:"Город, где английский — это жизнь: диалоги с персонажами и наставниками, уровни, опыт и ежедневные задания.", price:990 },
+  { title:"Последний сеанс", sub:"детектив на двоих", ru:true, price:0,
+    url:"https://posledniy-seans-mayak.irabolachkova.chatgpt.site",
+    shots:["https://posledniy-seans-mayak.irabolachkova.chatgpt.site/assets/hero.webp"],
+    hook:"Вечер перед продажей кинотеатра. Владелец мёртв в архиве. В здании — шестеро, и у каждого была причина.",
+    facts:["для двоих","30–45 минут","6 подозреваемых","бесплатно"],
+    more:["Горный кинотеатр «Маяк», 7 ноября. Зрители помнят объявление в 23:14 — и вам предстоит понять, кому оно было выгодно. Это камерный детектив на один экран: садитесь рядом, спорьте, сверяйте версии.",
+      ["Допрашивайте подозреваемых и предъявляйте им улики","Рассматривайте снимки: меняйте яркость, приближайте детали","Сверяйте показания по минутам на плане и хронологии","Идеально для вечера вдвоём — с партнёром, подругой или учеником"]] },
+  { title:"The Ravenhill Case", sub:"The Fourth Toll", price:0,
+    url:"https://bolachkova004-droid.github.io/ravenhill-case-final/",
+    shots:["https://bolachkova004-droid.github.io/ravenhill-case-final/assets/cinematic-manor-clean-v12.jpg"],
+    hook:"4:13 утра. Колокол без электричества звонит в четвёртый раз. Дело, которое считали закрытым, начинается заново.",
+    facts:["на английском","10–20 мин глава","бесплатно"],
+    more:["Кинематографичный детектив, где английский — это улика. Первый осмысленный выбор — уже через 90 секунд, а каждое решение меняет ход расследования.",
+      ["После каждого ключевого шага видно, что именно изменилось в деле благодаря вашему английскому","Case English Kit: фразы, профиль подозреваемого и доказательства","Личный разбор в конце — что получилось и что подтянуть","Лучший способ понять, как я учу: попробуйте до первой покупки"]] },
+  { title:"Evervale", sub:"женщина без лица", price:490,
+    shots:["https://bolachkova004-droid.github.io/evervale/assets/evervale-78d614809ad01227.webp","https://bolachkova004-droid.github.io/evervale/assets/scenes/office.webp","https://bolachkova004-droid.github.io/evervale/assets/scenes/neighbours.webp","https://bolachkova004-droid.github.io/evervale/assets/scenes/memory.webp"],
+    hook:"«Её нашли в квартире №17. Согласно архиву, она никогда не существовала».",
+    facts:["на английском","уровень A2 с поддержкой","мистический детектив"],
+    more:["Вы — архивист Хроникального общества. Осматриваете комнаты, собираете улики, читаете чужие записки и решаете, кому из соседей можно верить. А кому — нельзя ни в коем случае.",
+      ["История, ради которой хочется прочитать ещё одну записку на английском — из любопытства, а не по обязанности","Уровень A2 с подсказками: подойдёт, даже если английский «застрял»","Выбираете своего хранителя-архивиста — у каждого свой взгляд на дело","Атмосфера: старый дом, туман, тайна, которой нет в документах"]] },
+  { title:"Лисья Гавань", sub:"вторая сторона тишины", ru:true, price:590,
+    shots:["https://lisya-gavan-letters.irabolachkova.chatgpt.site/assets/case2/frames/arrival.webp","https://games-8.netlify.app/covers/fox.webp","https://games-8.netlify.app/covers/fox-classic.webp"],
+    hook:"В 18:42 в городе погас свет. Через две минуты ударил колокол. Но башня не могла звонить.",
+    facts:["на русском","4 главы","11 мест","14 загадок","играть без интернета"],
+    more:["Варя не пришла к чаю и оставила вам конверт. Маленький портовый город под дождём, восемь горожан — и у каждого свой секрет. Классический детектив в духе любимых квестов детства: спокойный, атмосферный, без спешки.",
+      ["8 собеседников, которые умеют недоговаривать","14 загадок и улик, которые складываются в одну картину","Можно скачать и играть без сети — в дороге, в отпуске, в поезде","Дождь умеет хранить секреты. Люди — не всегда"]] },
+  { title:"Истории в дорогу", sub:"шесть дел в одном", ru:true, price:690,
+    shots:["https://games-8.netlify.app/covers/train.webp","https://games-8.netlify.app/covers/tide.webp","https://games-8.netlify.app/covers/garden.webp","https://games-8.netlify.app/covers/lisya2.jpg"],
+    hook:"Пока поезд идёт, тайна остаётся. Шесть детективов, которые можно взять с собой и играть без сети.",
+    facts:["на русском","6 историй","90+ головоломок","офлайн"],
+    more:["Личная коллекция детективов для поездок, вечеров и отпусков. Скачали один раз — и картинки, звуки и видео остаются на телефоне. Прервались на чай — вернулись к той же зацепке.",
+      ["«Серебряная лань» — пустое купе, лишняя фигура в зеркале и ночной поезд через Шотландию","«Дом на отмели» — брат наследницы исчезает перед продажей островного отеля","«Зимний сад для двоих» — тайна, поддельные письма и разговор, которого не было семь лет","«Лисья Гавань II: Призрак маяка», «Лисья Гавань» и «Письма без подписи» — три дела в одном городе","Два уровня сложности в каждой истории"]] },
+  { title:"Linguapolis Life", sub:"английский как игра", price:990, portraits:true,
+    shots:["https://bolachkova004-droid.github.io/linguapolisprogramme/assets/mentor/irene-thumb.webp","https://bolachkova004-droid.github.io/linguapolisprogramme/assets/avatars-realistic/nova.webp","https://bolachkova004-droid.github.io/linguapolisprogramme/assets/avatars-realistic/kai.webp","https://bolachkova004-droid.github.io/linguapolisprogramme/assets/avatars-realistic/aria.webp"],
+    hook:"Прокачивайте английский как навык персонажа — с уровнями, наградами и сериями дней.",
+    facts:["тренажёр","XP и уровни","ежедневные задания","личный аватар"],
+    more:["Город, где английский — это жизнь. Вы разговариваете с персонажами и наставниками, выполняете задания и видите, как растёт ваш уровень. Каждый день — маленький шаг, который приятно не пропускать.",
+      ["Живые диалоги вместо скучных упражнений","Опыт, уровни и награды за реальный прогресс","Серии занятий, которые помогают не бросить","Наставник Ирина — внутри игры"]] },
 ];
 
 const LESSONS = [
-  { title:"Пробный урок", sub:"один на один", desc:"60 минут. Познакомимся, поймём ваш уровень и цель.", price:2000 },
-  { title:"8 индивидуальных уроков", desc:"Системная программа по современному учебнику на интерактивной платформе, игры — в дополнение.", price:14400, unit:"пакет" },
-  { title:"8 парных уроков", desc:"Вдвоём с другом, партнёром или коллегой.", price:15500, unit:"за двоих" },
-  { title:"Мини-группа", sub:"8 занятий", desc:"Небольшая группа и много разговорной практики.", price:6800, unit:"с человека" },
+  { title:"Пробный урок", sub:"один на один", price:2000,
+    hook:"60 минут, после которых станет понятно, где вы сейчас и как быстро можно заговорить.",
+    facts:["60 минут","онлайн","любой уровень"],
+    more:["Познакомимся, проверим уровень в живом разговоре, а не тестом, и я предложу план именно под вашу цель — работа, переезд, путешествия или «наконец-то перестать бояться говорить».",
+      ["Без зубрёжки и скучных упражнений","Говорить начинаете уже на первом занятии","После урока — рекомендации, с чего начать"]] },
+  { title:"8 индивидуальных уроков", sub:"системный курс", price:14400, unit:"пакет",
+    hook:"Цель первого месяца — просто начать говорить. И это работает.",
+    facts:["8 × 60 минут","1 800 ₽ за урок","платформа и учебник"],
+    more:["Последовательная программа по современному учебнику на интерактивной платформе. Игры и квесты — как дополнение, чтобы английский жил и между уроками.",
+      ["Занятия под ваш темп и вашу цель","Домашние задания, которые хочется делать","Детективные квесты в подарок к курсу","Выгоднее, чем разовые уроки"]] },
+  { title:"8 парных уроков", sub:"вдвоём веселее", price:15500, unit:"за двоих",
+    hook:"Учитесь с другом, партнёром или коллегой — и разговаривайте друг с другом уже по-английски.",
+    facts:["8 × 60 минут","~970 ₽ с человека за урок"],
+    more:["Пара — идеальный формат для разговорной практики: всегда есть собеседник, и мотивации в два раза больше.",
+      ["Ролевые игры и диалоги на двоих","Детективы на двоих — прямо на уроке","Общая цель и общий прогресс"]] },
+  { title:"Мини-группа", sub:"8 занятий", price:6800, unit:"с человека",
+    hook:"Небольшая группа и много живой разговорной практики — дешевле индивидуальных уроков.",
+    facts:["8 занятий","850 ₽ за урок","до нескольких человек"],
+    more:["Формат для тех, кто хочет говорить много и с разными людьми. Каждый успевает высказаться — группы маленькие.",
+      ["Обсуждения, игры и квесты в команде","Поддерживающая атмосфера, без страха ошибиться","Подходит, чтобы «разморозить» английский"]] },
 ];
 
 const tg = window.Telegram && Telegram.WebApp;
@@ -136,19 +204,25 @@ const rub = n => n.toLocaleString("ru-RU").replace(/ /g," ");
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function render(list, el, kind){
-  el.insertAdjacentHTML("beforeend", list.map(it=>{
+  el.insertAdjacentHTML("beforeend", list.map((it,idx)=>{
     const free = it.price === 0;
     const tags = (free ? `<span class="tag">бесплатно</span>` : `<span class="tag">${kind==="games"?"игра":"урок"}</span>`)
                + (it.ru ? `<span class="tag ru">на русском</span>` : "");
+    const gal = it.shots ? `<div class="gal${it.portraits?" portraits":""}">${it.shots.map(s=>`<img loading="lazy" src="${esc(s)}" alt="">`).join("")}</div>` : "";
+    const [p, list2] = it.more || ["",[]];
     const action = free
       ? `<button class="btn" data-open="${esc(it.url)}">Играть</button>`
       : `<button class="btn" data-buy="${esc(it.title)}">${kind==="games"?"Купить":"Записаться"}</button>`;
     const price = free ? `<span class="price">0 ₽</span>` : `<span class="price">${rub(it.price)} ₽${it.unit?`<small>${it.unit}</small>`:""}</span>`;
     return `<article class="card${free?" free":""}">
       <span class="dot"></span>
+      ${gal}
       <div class="tags">${tags}</div>
       <h2>${esc(it.title)}${it.sub?`<span class="sub">${esc(it.sub)}</span>`:""}</h2>
-      <p class="desc">${esc(it.desc)}</p>
+      <p class="hook">${esc(it.hook)}</p>
+      <div class="facts">${(it.facts||[]).map(f=>`<span class="fact">${esc(f)}</span>`).join("")}</div>
+      <div class="more"><p>${esc(p)}</p><ul>${list2.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div>
+      <button class="toggle" data-more>Подробнее</button>
       <div class="row">${price}${action}</div>
     </article>`;
   }).join(""));
@@ -169,6 +243,7 @@ document.addEventListener("click", e=>{
     document.querySelectorAll("section").forEach(s=>s.classList.toggle("on", s.id===b.dataset.tab));
     document.getElementById("howto").style.display = b.dataset.tab==="materials" ? "none" : "";
   }
+  if (b.hasAttribute("data-more")){ const c=b.closest(".card"); c.classList.toggle("open"); b.textContent=c.classList.contains("open")?"Свернуть":"Подробнее"; return; }
   if (b.dataset.open){ tg && tg.openLink ? tg.openLink(b.dataset.open) : window.open(b.dataset.open,"_blank"); }
   if (b.dataset.buy){
     const msg = `Здравствуйте! Хочу купить: ${b.dataset.buy}`;
@@ -177,6 +252,12 @@ document.addEventListener("click", e=>{
     setTimeout(()=>openChat(msg), 400);
   }
   if (b.id==="contact"){ e.preventDefault(); openChat("Здравствуйте!"); }
+});
+
+document.addEventListener("click", e=>{
+  const v=document.getElementById("viewer");
+  if (e.target.matches(".gal img")){ v.querySelector("img").src=e.target.src; v.classList.add("on"); }
+  else if (e.target.closest("#viewer")) v.classList.remove("on");
 });
 
 // снег из розовых точек
