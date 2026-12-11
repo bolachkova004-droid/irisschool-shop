@@ -34,8 +34,8 @@
   .lead{margin-top:14px;font-size:15px;line-height:1.5;font-weight:500;max-width:30ch;opacity:.95}
 
   /* вкладки */
-  nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:12px 0 14px;background:linear-gradient(var(--olive) 70%,transparent)}
-  nav button{flex:1;appearance:none;border:1.5px solid var(--white);background:transparent;color:var(--white);font:700 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:11px 0;border-radius:999px;cursor:pointer;transition:.2s}
+  nav{position:sticky;top:0;z-index:5;display:flex;gap:5px;padding:12px 0 14px;background:linear-gradient(var(--olive) 70%,transparent)}
+  nav button{flex:1;appearance:none;border:1.5px solid var(--white);background:transparent;color:var(--white);font:700 11px var(--sans);letter-spacing:.02em;white-space:nowrap;text-transform:uppercase;padding:11px 0;border-radius:999px;cursor:pointer;transition:.2s}
   nav button.on{background:var(--white);color:var(--olive-dd)}
 
   section{display:none} section.on{display:block}
@@ -109,11 +109,15 @@
 
   <nav>
     <button class="on" data-tab="games">Игры</button>
+    <button data-tab="trainers">Тренажёры</button>
     <button data-tab="lessons">Уроки</button>
     <button data-tab="materials">Материалы</button>
   </nav>
 
   <section id="games" class="on"></section>
+  <section id="trainers">
+    <div class="empty"><div class="s">скоро будет</div><p>Тренажёры по грамматике A1–A2: короткое правило и десять заданий на каждую тему. Уже готовим.</p></div>
+  </section>
   <section id="lessons"></section>
   <section id="materials">
     <div class="empty"><div class="s">скоро</div><p>Здесь появятся шпаргалки, гайды и подборки для занятий между уроками.</p></div>
@@ -152,15 +156,15 @@ const GAMES = [
     url:"https://bolachkova004-droid.github.io/empty-frame/",
     shots:["empty-frame-cover.webp"],
     hook:"Из музея пропала картина «Синяя птица». Инспектор заболел — дело ваше. Первое расследование для тех, кто только начинает.",
-    facts:["English A1–A2","≈ 15 минут","3 подозреваемых","бесплатно"],
-    more:["Короткий детектив, с которого удобно начать: простые фразы, перевод любого слова по нажатию и кнопка «RU» под каждым текстом. Вы осматриваете галерею, кафе и мастерскую, допрашиваете подозреваемых и открываете замки маленькими задачками по грамматике.",
-      ["Каждое трудное слово переводится одним касанием и сохраняется в ваш словарик","Замки открываются правильной формой глагола — грамматика без скучных упражнений","В конце вы называете виновного и доказываете вину уликами","Подходит, даже если английский на уровне «читаю со словарём»"]] },
+    facts:["English A1–A2","или на русском","≈ 15 минут","бесплатно"],
+    more:["Короткий детектив, с которого удобно начать. Можно играть на английском или полностью на русском. В английской версии — простые фразы, перевод любого слова по нажатию и кнопка «RU» под каждым текстом. Вы осматриваете галерею, кафе и мастерскую, допрашиваете подозреваемых и открываете замки маленькими задачками по грамматике.",
+      ["Иллюстрированные сцены: нажимайте на предметы, чтобы их осмотреть","Каждое трудное слово переводится одним касанием и сохраняется в ваш словарик","Замки открываются правильной формой глагола — грамматика без скучных упражнений","В конце вы называете виновного и доказываете вину уликами","Подходит, даже если английский на уровне «читаю со словарём»"]] },
   { title:"Midnight at Frostwood", sub:"новогоднее дело", price:390,
     shots:["frostwood-cover.webp"],
     hook:"31 декабря, 23:00. Из горного отеля пропала столетняя Золотая звезда для ёлки. У вас ровно час — до боя курантов.",
-    facts:["English A2","≈ 25 минут","часы тикают","новогоднее"],
-    more:["Праздничный детектив в заснеженном отеле: камин, имбирное печенье, писательница с подозрительными черновиками и управляющий, который слишком много улыбается. Каждое действие отнимает минуты — успейте найти звезду до полуночи.",
-      ["Пять мест, четверо героев и следы на свежем снегу","Перевод слов по нажатию и кнопка «RU» под каждым текстом","Грамматические замки: will, Past Simple, неправильные глаголы","Идеальный подарок к Новому году — себе или ученику"]] },
+    facts:["English A2","или на русском","≈ 25 минут","часы тикают"],
+    more:["Праздничный детектив в заснеженном отеле: камин, имбирное печенье, писательница с подозрительными черновиками и управляющий, который слишком много улыбается. Каждое действие отнимает минуты — успейте найти звезду до полуночи. Играть можно на английском или полностью на русском.",
+      ["Иллюстрированные сцены, герои с характером, звуки и анимации","Пять мест, четверо героев и следы на свежем снегу","Перевод слов по нажатию и кнопка «RU» под каждым текстом","Грамматические замки: will, Past Simple, неправильные глаголы","Идеальный подарок к Новому году — себе или ученику"]] },
   { title:"Evervale", sub:"женщина без лица", price:490,
     shots:["https://bolachkova004-droid.github.io/evervale/assets/evervale-fd727415597c12e8.webp","https://bolachkova004-droid.github.io/evervale/assets/scenes/unwritten.webp","https://bolachkova004-droid.github.io/evervale/assets/scenes/mirror.webp","https://bolachkova004-droid.github.io/evervale/assets/evervale-eb8ce15413442cc0.webp"],
     hook:"«Её нашли в квартире №17. Согласно архиву, она никогда не существовала».",
@@ -187,6 +191,15 @@ const GAMES = [
       ["Живые диалоги вместо скучных упражнений","Опыт, уровни и награды за реальный прогресс","Серии занятий, которые помогают не бросить","Наставник Ирина — внутри игры"]] },
 ];
 
+const TRAINERS = [
+  { title:"Grammar Gym", sub:"грамматика A1–A2", price:0,
+    url:"https://bolachkova004-droid.github.io/grammar-gym/",
+    shots:["grammar-cover.webp"],
+    hook:"20 тем грамматики, где правило объясняется в трёх строчках, а дальше вы сразу тренируетесь.",
+    facts:["A1 и A2","20 тем","по 10 заданий","бесплатно"],
+    more:["Короткое правило по-русски с примерами, потом десять заданий: выбрать ответ, вписать слово или собрать фразу из слов. После каждого ответа сразу видно, верно или нет, а в конце есть работа над ошибками.",
+      ["A1: to be, have got, Present Simple, there is/are, can, in/on/at и другое","A2: Past Simple, Present Perfect, going to и will, сравнения, must и should","Лучший результат по каждой теме сохраняется — видно, что уже освоено","Удобно делать по одной теме в день, прямо в телеграме"]] },
+];
 const LESSONS = [
   { title:"Пробный урок", sub:"один на один", price:2000,
     hook:"60 минут, после которых станет понятно, где вы сейчас и как быстро можно заговорить.",
@@ -254,7 +267,7 @@ document.addEventListener("click", e=>{
   if (b.dataset.tab){
     document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on", x===b));
     document.querySelectorAll("section").forEach(s=>s.classList.toggle("on", s.id===b.dataset.tab));
-    document.getElementById("howto").style.display = b.dataset.tab==="materials" ? "none" : "";
+    document.getElementById("howto").style.display = (b.dataset.tab==="materials"||b.dataset.tab==="trainers") ? "none" : "";
   }
   if (b.hasAttribute("data-more")){ const c=b.closest(".card"); c.classList.toggle("open"); b.textContent=c.classList.contains("open")?"Свернуть":"Подробнее"; return; }
   if (b.dataset.open){ tg && tg.openLink ? tg.openLink(b.dataset.open) : window.open(b.dataset.open,"_blank"); }
