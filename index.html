@@ -152,14 +152,13 @@ const GAMES = [
     facts:["на английском","10–20 мин глава","бесплатно"],
     more:["Кинематографичный детектив, где английский — это улика. Первый осмысленный выбор — уже через 90 секунд, а каждое решение меняет ход расследования.",
       ["После каждого ключевого шага видно, что именно изменилось в деле благодаря вашему английскому","Case English Kit: фразы, профиль подозреваемого и доказательства","Личный разбор в конце — что получилось и что подтянуть","Лучший способ понять, как я учу: попробуйте до первой покупки"]] },
-  { title:"The Empty Frame", sub:"пустая рама", price:0,
-    url:"https://bolachkova004-droid.github.io/empty-frame/",
+  { title:"The Empty Frame", sub:"пустая рама", price:0, soon:true,
     shots:["empty-frame-cover.webp"],
     hook:"Из музея пропала картина «Синяя птица». Инспектор заболел — дело ваше. Первое расследование для тех, кто только начинает.",
     facts:["English A1–A2","или на русском","≈ 15 минут","бесплатно"],
     more:["Короткий детектив, с которого удобно начать. Можно играть на английском или полностью на русском. В английской версии — простые фразы, перевод любого слова по нажатию и кнопка «RU» под каждым текстом. Вы осматриваете галерею, кафе и мастерскую, допрашиваете подозреваемых и открываете замки маленькими задачками по грамматике.",
       ["Иллюстрированные сцены: нажимайте на предметы, чтобы их осмотреть","Каждое трудное слово переводится одним касанием и сохраняется в ваш словарик","Замки открываются правильной формой глагола — грамматика без скучных упражнений","В конце вы называете виновного и доказываете вину уликами","Подходит, даже если английский на уровне «читаю со словарём»"]] },
-  { title:"Midnight at Frostwood", sub:"новогоднее дело", price:390,
+  { title:"Midnight at Frostwood", sub:"новогоднее дело", price:390, soon:true,
     shots:["frostwood-cover.webp"],
     hook:"31 декабря, 23:00. Из горного отеля пропала столетняя Золотая звезда для ёлки. У вас ровно час — до боя курантов.",
     facts:["English A2","или на русском","≈ 25 минут","часы тикают"],
@@ -232,14 +231,14 @@ const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'
 function render(list, el, kind){
   el.insertAdjacentHTML("beforeend", list.map((it,idx)=>{
     const free = it.price === 0;
-    const tags = (free ? `<span class="tag">бесплатно</span>` : `<span class="tag">${kind==="games"?"игра":"урок"}</span>`)
-               + (it.ru ? `<span class="tag ru">на русском</span>` : "");
+    const tags = it.soon ? `<span class="tag">скоро</span>` : ((free ? `<span class="tag">бесплатно</span>` : `<span class="tag">${kind==="games"?"игра":"урок"}</span>`)
+               + (it.ru ? `<span class="tag ru">на русском</span>` : ""));
     const gal = it.shots ? `<div class="gal${it.portraits?" portraits":""}">${it.shots.map(s=>`<img loading="lazy" src="${esc(s)}" alt="">`).join("")}</div>` : "";
     const [p, list2] = it.more || ["",[]];
-    const action = free
+    const action = it.soon ? `<button class="btn" disabled style="opacity:.5">Скоро будет</button>` : free
       ? `<button class="btn" data-open="${esc(it.url)}">Играть</button>`
       : `<button class="btn" data-buy="${esc(it.title)}">${kind==="games"?"Купить":"Записаться"}</button>`;
-    const price = free ? `<span class="price">0 ₽</span>` : `<span class="price">${rub(it.price)} ₽${it.unit?`<small>${it.unit}</small>`:""}</span>`;
+    const price = it.soon ? `<span class="price"></span>` : free ? `<span class="price">0 ₽</span>` : `<span class="price">${rub(it.price)} ₽${it.unit?`<small>${it.unit}</small>`:""}</span>`;
     return `<article class="card${free?" free":""}">
       <span class="dot"></span>
       ${gal}
