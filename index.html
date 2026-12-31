@@ -95,6 +95,11 @@
   .winter .sub{font:italic 24px/1.15 Georgia,serif;color:#7a3151}
   .card.free.winter .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#561935;min-height:46px;padding-inline:30px}
   .winter .dot{display:none}
+  .card.free.duo .gal img{aspect-ratio:9/5}
+  .card.free.duo .sub,.card.free.duo .tag{color:#362951!important}
+  .card.free.duo .tag{background:#e8e1ff}
+  .card.free.duo .btn{background:#392e59;color:#fff4db}
+  .card.free.duo .btn:hover{background:#251e43}
   .card.free.trail .gal img{aspect-ratio:16/10;image-rendering:auto;object-position:center 36%}
   .card.free.trail .sub,.card.free.trail .tag{color:#324937!important}
   .card.free.trail .tag{background:#dde7cf}
@@ -166,6 +171,13 @@ const GAMES = [
     facts:["для одного","10–30 минут","9 головоломок"],
     more:["Возьмите фонарь и отправляйтесь в путь вместе с чёрным котом. С первой находкой на карте откроется Лунный пруд.",
       ["Два маршрута и отдельная ночная загадка у гостиницы","Можно брать подсказки, пропускать задания и возвращаться к ним","В финале вы получите письмо себе. Заметки сохраняются по желанию только в этом браузере"]] },
+  { title:"Полночь на двоих", sub:"новогодний рейс", ru:true, price:0,
+    url:"./midnight-duo/", inCatalog:true, duo:true,
+    shots:["./midnight-duo/Polar.png"],
+    hook:"Машинист ушёл за мандаринами, а у кота-проводника лапки. Садитесь за рычаги вдвоём и доведите поезд до полуночи.",
+    facts:["для пары","один телефон","20–30 минут"],
+    more:["Впереди семь остановок. Иногда придётся действовать одновременно, а иногда передавать телефон так, чтобы второй игрок не подсмотрел ответ.",
+      ["Угадайте пароль по общему воспоминанию и разыграйте немое кино","Тайно выберите зимние свидания и узнайте, какие желания совпали","Под бой курантов откройте письма друг другу и сохраните общую открытку. Билет можно сохранить в браузере по желанию"]] },
   { title:"Последний сеанс", sub:"детектив на двоих", ru:true, price:0,
     url:"https://posledniy-seans-mayak.irabolachkova.chatgpt.site",
     shots:["https://posledniy-seans-mayak.irabolachkova.chatgpt.site/assets/hero.webp"],
@@ -300,11 +312,11 @@ function render(list, el, kind){
     const gal = it.shots ? `<div class="gal${it.portraits?" portraits":""}">${it.shots.map(s=>`<img loading="lazy" src="${esc(s)}" alt="">`).join("")}</div>` : "";
     const [p, list2] = it.more || ["",[]];
     const action = it.soon ? `<button class="btn" disabled style="opacity:.5">Скоро будет</button>` : it.inCatalog && free
-      ? `<a class="btn" data-inside="${esc(it.title)}" data-trail="${it.trail?"yes":"no"}" href="${esc(it.url)}">Играть</a>` : free
+      ? `<a class="btn" data-inside="${esc(it.title)}" data-game="${it.duo?"iris-duo":it.trail?"iris-tropa":"iris-firwick"}" href="${esc(it.url)}">Играть</a>` : free
       ? `<button class="btn" data-open="${esc(it.url)}">${it.btn||"Играть"}</button>`
       : `<button class="btn" data-buy="${esc(it.title+(it.sub&&kind==="materials"?" — "+it.sub:""))}">${kind==="lessons"?"Записаться":"Купить"}</button>`;
     const price = it.soon ? `<span class="price"></span>` : free ? `<span class="price">0 ₽</span>` : `<span class="price">${rub(it.price)} ₽${it.unit?`<small>${it.unit}</small>`:""}</span>`;
-    return `<article class="card${free?" free":""}${it.trail?" winter trail":it.inCatalog?" winter":""}">
+    return `<article class="card${free?" free":""}${it.duo?" winter duo":it.trail?" winter trail":it.inCatalog?" winter":""}">
       <span class="dot"></span>
       ${gal}
       <div class="tags">${tags}</div>
@@ -324,17 +336,17 @@ render(MATERIALS, document.getElementById("materials"), "materials");
 // Keep each game inside the Mini App with a direct link as fallback.
 const insideGame = document.getElementById("insideGame");
 const leaveGame = () => { if (insideGame.open) insideGame.close(); };
-let gameBack, readyTrail=false;
+let gameBack, gameReady=false;
 const backFromGame = () => {
   const frame=insideGame.firstElementChild;
-  if (frame && readyTrail) frame.contentWindow.postMessage("iris-tropa:back", location.origin);
+  if (frame && gameReady) frame.contentWindow.postMessage(frame.dataset.game+":back", location.origin);
   else leaveGame();
 };
 insideGame.addEventListener("cancel", e=>{
-  if(readyTrail){ e.preventDefault(); backFromGame(); }
+  if(gameReady){ e.preventDefault(); backFromGame(); }
 });
 insideGame.addEventListener("close", () => {
-  readyTrail=false;
+  gameReady=false;
   insideGame.replaceChildren();
   document.documentElement.classList.remove("playing");
   if (gameBack) { gameBack.offClick(backFromGame); gameBack.hide(); gameBack = null; }
@@ -342,14 +354,14 @@ insideGame.addEventListener("close", () => {
 window.addEventListener("message", e => {
   const frame=insideGame.firstElementChild;
   if (!frame || e.origin!==location.origin || e.source!==frame.contentWindow) return;
-  if (frame.dataset.trail==="yes" && e.data==="iris-tropa:ready") readyTrail=true;
-  if (e.data===(frame.dataset.trail==="yes" ? "iris-tropa:exit" : "iris-firwick:exit")) leaveGame();
+  if (e.data===frame.dataset.game+":ready") gameReady=true;
+  if (e.data===frame.dataset.game+":exit") leaveGame();
 });
 for (const link of document.querySelectorAll("a[data-inside]")) link.addEventListener("click", e => {
   if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !insideGame.showModal) return;
   const frame = document.createElement("iframe");
   frame.title = link.dataset.inside;
-  frame.dataset.trail = link.dataset.trail;
+  frame.dataset.game = link.dataset.game;
   insideGame.setAttribute("aria-label",frame.title);
   frame.referrerPolicy = "no-referrer";
   frame.src = e.currentTarget.href;
