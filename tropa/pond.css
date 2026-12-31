@@ -1,0 +1,65 @@
+.pondDoor{width:100%;margin:14px auto 0;padding:9px 10px;display:flex;text-align:left;background:#354d44;color:#fff4d7;border-radius:6px 9px 7px 5px;box-shadow:inset 0 0 0 1px #283e36,inset 0 0 0 3px #a0a97d,0 2px 3px #39271142}
+.pondDoor:hover{background:#203f39}.pondDoor svg{color:#ffdc91;flex-shrink:0}.pondDoor b{font:600 1.17rem/1.26 Play,serif}.pondDoor small{display:block;color:#ffefcf;font-size:.89rem}
+.pin.crescent span{background:#253541;color:#fff4cd;box-shadow:0 2px 0 #141419,0 0 0 2px #e4d7af}
+.pin.crescent.ready span{color:#ffeba5;box-shadow:0 2px 0 #141419,0 0 0 3px #ffd97b,0 0 22px 9px #ffcd7899}
+.explore .option{gap:10px;flex-wrap:wrap}
+.explore .option>span:nth-child(2){flex:1;min-width:120px}
+.explore .option small.findName{font-weight:bold;font-size:.88rem;color:#47552f}
+.explore .option .waterSign{margin-left:auto;line-height:0}
+.explore .option .started{display:block;font-size:.88rem}
+dialog:has(#pondGame){width:min(470px,93vw);padding:24px 24px 20px;max-height:94svh;overscroll-behavior:contain}
+dialog:has(#pondGame) h2{font-size:clamp(1.7rem,5vw,2.1rem);margin:0 0 13px}
+#pondGame p{font-size:1rem;line-height:1.41;margin:10px 0}
+#pondGame h3{margin:10px auto;font-size:1.7rem}
+.poolSteps,.poolFooter,.poolTools{display:flex;gap:4px;justify-content:center}
+.poolSteps button,.poolFooter button,.poolTool{flex:1;line-height:1.2;font-size:.95rem;font-weight:650;gap:4px;border-radius:6px}
+.poolSteps{border-block:1px solid #986d407d}
+.poolSteps button[aria-pressed=true]{color:#773419;box-shadow:inset 0 -3px #934727;border-radius:0}
+#pondGame button:disabled{opacity:.52;cursor:default}
+.poolTools{margin-bottom:10px}
+.poolTool{padding:7px 2px 6px;flex-direction:column;background:#ffedc35e;border:1px solid #90674098}
+.poolTool[aria-pressed=true]{background:#435738;color:#fff5d5;border-color:#263d2a}
+.poolTool.toolHint[aria-pressed=false],.poolFooter button[aria-pressed=true]{background:#f4bc6e;border-color:#894928}
+.nightPool{position:relative;overflow:hidden;border:2px solid #453821;border-radius:10px 7px 8px 12px;color:#ffe6a3;background:radial-gradient(ellipse at 45% 45%,#36726eaa,#081e2ba6 90%),url(grain.svg),linear-gradient(140deg,#183236,#234956);box-shadow:inset 0 0 0 2px #a49b64,inset 0 0 24px #051b25}
+.nightPool:before,.nightPool:after{content:'';position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='137' viewBox='0 0 80 137'%3E%3Cg fill='none' stroke='%237cacab' opacity='.46'%3E%3Cpath d='M13 18h15m-4 3h7M44 97h20m-15 4h6M3 52h12m37 10h24m-41 64h12'/%3E%3C/g%3E%3Cpath d='M59 13q1 7 6 8-5 1-6 7-1-6-5-7 5-1 5-8M17 76l2 3-2 4-2-4' fill='%23fdda85' opacity='.65'/%3E%3C/svg%3E")}
+.nightPool:after{opacity:.8;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200'%3E%3Cg stroke='%23152622' stroke-width='1.5' fill='%2354774d'%3E%3Cpath d='M1 200L1 140Q24 163 16 195Q11 158 43 118Q39 177 20 195Q43 161 89 167Q45 194 28 198L38 200Z'/%3E%3Cpath d='M6 197Q26 113 15 57M7 198Q24 115 56 105' fill='none' stroke='%23a1a367' stroke-width='3'/%3E%3Cg fill='%23b77948'%3E%3Crect x='11' y='32' width='7' height='40' rx='4' transform='rotate(-7 17 70)'/%3E%3Crect x='51' y='69' width='8' height='40' rx='4' transform='rotate(41 55 109)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") bottom left/18% auto no-repeat;z-index:0}
+.pondBoard{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;place-content:center;padding:9px max(6%,(100% - min(270px,34svh))/2)}
+.lilyPad{--pad:#567b57;width:100%;aspect-ratio:1.15;isolation:isolate;position:relative;z-index:1;overflow:visible}
+.lilyPad:focus-visible{outline:2px solid #ffd47c;outline-offset:0;border-radius:50%}
+.lilyPad svg{width:95%;position:absolute;transition:filter .2s}
+.lilyPad:nth-child(even) svg{transform:rotate(22deg)}
+.lilyPad:nth-child(3n) svg{transform:rotate(-25deg)}
+.lilyPad:not(.lit) .lilyFlower{display:none}
+.lit{--pad:#a2ab53}
+.lit svg{filter:drop-shadow(0 0 6px #ffcb669c)}
+.lilyPad.affected:before{content:'';position:absolute;width:89%;height:92%;border-radius:100%;border:2px dashed #fff2aa}
+.lilyPad b{position:absolute;background:#fff0b0;color:#3f2514;font-size:1rem;border-radius:50%;box-shadow:0 0 0 3px #ad4b27,0 0 0 6px #ffd878;width:29px;height:29px;display:grid;place-items:center}
+.poolStatus{text-align:center;font-size:.94rem;font-weight:bold;margin:10px 0 6px;color:#553718}
+.poolFooter button{border:1px solid #a17248a8;background:#ffedcc66}
+.poolFooter button:hover:enabled,.poolTool[aria-pressed=false]:hover,.stage:hover:enabled{background-color:#b4b9778f}
+.closedPool,.prizePool{display:flex;align-items:center;justify-content:center;height:134px;gap:2%;margin-top:14px}
+.prizePool span{width:23%;z-index:1}.prizePool span:nth-child(2){width:29%;margin-bottom:18px}
+.poolReward{display:flex;gap:10px;align-items:center;color:#48532b;font-weight:bold}.poolReward svg{flex-shrink:0}
+#pondGame .primary{margin-top:10px}
+@media(max-width:500px),(max-height:740px){
+ dialog:has(#pondGame){padding:20px 16px 16px}
+ .poolTool{font-size:.875rem;overflow-wrap:anywhere}
+ #pondGame p.poolIntro{font-size:.94rem;margin:7px 0}
+ .poolTool .stroke{width:24px;height:24px}
+ .poolFooter button,.poolSteps button{font-size:.89rem}
+ .poolSteps button{gap:1px}
+ .pondBoard{padding-block:6px}
+ .poolStatus{margin:7px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-light=still]) .prizePool span{animation:bob 3s ease-in-out infinite alternate}
+ html:not([data-light=still]) .prizePool span:nth-child(2){animation-delay:-2s}
+ @keyframes bob{to{transform:translateY(7px) rotate(6deg)}}
+}
+.poolTools .poolTool{flex:1 1 auto;min-width:0}
+.poolTools .poolTool span{max-width:100%;hyphens:auto}
+.poolTools .item3{min-width:7.45em}
+@media(max-width:365px){
+ .poolTools{flex-wrap:wrap}
+ .poolTools .poolTool{font-size:.875rem;flex:1 0 auto;min-width:max-content;padding-inline:4px}
+}
