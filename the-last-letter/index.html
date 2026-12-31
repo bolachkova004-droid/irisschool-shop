@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="description" content="Новогодняя игра от Иры. До полуночи 18 минут. Найди адресата последнего письма в заснеженном Фирвике. Английский A1–B2+ с переводом."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#29283d">
+<title>The Last Letter · Iris School by Irene</title>
+<link rel="icon" href="petal.svg"><link rel="preload" href="lane-pixel.png" as="image"><link rel="stylesheet" href="style.css">
+</head>
+<body><main id="app">
+<section id="gift" class="view">
+  <header class="mast"><a href="../#games" id="catalog" class="smallbtn">← Все игры</a><span class="logo">Iris School <i>by Irene</i></span><button class="sound smallbtn" aria-pressed="false"></button></header>
+  <div id="cover">
+    <div class="village" aria-hidden="true"></div><div class="nightfall" aria-hidden="true"></div><div id="giftSnow" aria-hidden="true"></div>
+    <div class="hero">
+      <div class="intro">
+        <p class="eyebrow">NEW YEAR’S POST　·　2027</p>
+        <h1 lang="en">The Last <i>Letter</i></h1>
+        <p id="forYou">Тебе письмо от Иры.</p>
+        <button id="open" class="primary">Открыть конверт</button>
+      </div>
+      <button id="mail" class="mail" aria-label="Открыть письмо">
+         <span class="envelope"><span class="lining"></span><span class="leaf"></span><span class="fold"></span><span class="flap"></span>
+          <span class="seal"></span><span class="mark">FIRWICK <b>01 JAN</b> 2027</span></span>
+      </button>
+    </div>
+  </div>
+  <div id="letter" hidden>
+    <article class="paper">
+      <div class="dateline"><span>IRIS SCHOOL</span><span>1 января 2027</span></div>
+      <h2 id="salute" tabindex="-1">С Новым годом!</h2>
+      <p>Я хотела просто написать поздравление. А потом сидела и выбирала, как должен хрустеть снег под ногами.</p>
+      <p>В общем, я опять сделала игру.</p>
+      <p>Желаю тебе однажды так увлечься разговором, что только по дороге домой ты подумаешь «Мы же весь вечер говорили по-английски!»</p>
+      <div class="sign"><i>С теплом, Ира</i><span class="flower"></span></div>
+      <button class="textbtn" id="toGame">Выбрать уровень и играть ↓</button>
+    </article>
+    <div class="parcel">
+       <div class="scene-preview" aria-hidden="true"></div>
+       <div class="parcel-info">
+         <p class="eyebrow">Фирвик　·　23:42</p>
+         <h2 lang="en">The Last Letter</h2>
+         <p>До полуночи 18 минут. На ступеньках почты осталось письмо, а снег размыл адрес. Кто его ждёт?</p>
+         <fieldset id="levels" tabindex="-1"><legend>Как играть?</legend>
+           <label><input type="radio" name="level" value="easy" checked><span>Короткие фразы<small>A1 – A2</small></span></label>
+           <label><input type="radio" name="level" value="full"><span>Вся история<small>B1 – B2+</small></span></label>
+         </fieldset>
+         <p class="hint">Нажми RU, если нужен перевод. Уровень можно сменить в любой момент. Таймера нет.</p>
+         <button class="primary" id="start">Начать игру</button>
+       </div>
+    </div>
+  </div>
+</section>
+<section id="game" class="view" hidden aria-label="The Last Letter" lang="en">
+ <header class="playbar">
+   <button id="back" class="smallbtn" lang="ru">К письму</button>
+   <span class="playtitle">The Last Letter</span>
+   <div class="tools" lang="ru"><button id="simple" class="smallbtn" aria-label="Сменить сложность"></button>
+    <button id="hint" class="smallbtn" aria-pressed="false" aria-label="Показать перевод">RU</button>
+    <button id="journal" class="smallbtn" aria-haspopup="dialog">Улики</button>
+    <button class="sound smallbtn" aria-pressed="false"></button></div>
+ </header>
+ <div class="playgrid">
+   <div class="landscape">
+    <div id="stage" class="stage">
+      <img id="sceneArt" class="scene-art" alt="">
+      <div id="snow" aria-hidden="true"></div>
+      <div class="scene-name"><span id="location"></span><span id="time"></span></div>
+      <div class="avatar" id="avatar" aria-hidden="true"><img src="player-pixel-0.png" alt=""></div>
+      <img id="noraSprite" class="npc-sprite" src="nora-pixel.png" alt="" hidden>
+      <div id="spots" class="spots"></div>
+    </div>
+    <div id="travel" class="travel" aria-label="Village map"></div>
+   </div>
+   <section class="story" aria-live="polite">
+    <div class="story-top"><span id="who" class="eyebrow"></span><span id="step"></span></div>
+    <h2 id="line" tabindex="-1"></h2><p id="translation" lang="ru" hidden></p>
+    <div id="interactive"></div><div id="choices" class="choices"></div>
+   </section>
+  </div>
+  <div class="progressbar"><span id="goal"></span><button class="textbtn" lang="ru" id="restart">Сначала</button></div>
+</section>
+<dialog id="notes"><form method="dialog"><div class="dialog-head"><h2>Notebook</h2><button class="textbtn">Закрыть</button></div><p id="journalGoal"></p><div id="journalClues"></div><div id="collection"></div></form></dialog>
+<dialog id="keepsake"><form method="dialog"><div class="dialog-head"><h2>Тебе на память</h2><button class="textbtn">Закрыть</button></div>
+<img id="picture" alt="Твоя открытка из Фирвика"><p class="hint">На телефоне можно зажать открытку и сохранить её в фото.</p><a id="download" class="primary" download="Iris-Firwick-2027.png">Скачать открытку</a></form></dialog>
+<dialog id="restartAsk" aria-labelledby="question">
+ <form method="dialog">
+  <h2 id="question">Начать сначала?</h2>
+  <p>Открытые финалы сохранятся.</p>
+  <div class="restart-actions"><button class="secondary" value="cancel" autofocus>Отмена</button><button class="primary" value="restart">Сначала</button></div>
+ </form>
+</dialog>
+</main>
+<script src="foley-bank.js"></script><script src="foley.js"></script><script src="post.js"></script><script src="game.js"></script><script src="start.js"></script>
+</body></html>

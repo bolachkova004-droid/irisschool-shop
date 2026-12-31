@@ -91,6 +91,16 @@
   .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;transition:.3s;background:var(--white);color:var(--olive-dd);font:600 13px var(--sans);padding:12px 18px;border-radius:999px;max-width:90vw;text-align:center;pointer-events:none;z-index:10}
   .toast.show{opacity:1;transform:translate(-50%,0)}
   @media (prefers-reduced-motion:reduce){.cursor{animation:none}*{transition:none!important}}
+  .winter .gal img{width:100%;min-width:0;aspect-ratio:480/255;image-rendering:pixelated}
+  .winter .sub{font:italic 24px/1.15 Georgia,serif;color:#7a3151}
+  .card.free.winter .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#561935;min-height:46px;padding-inline:30px}
+  .winter .dot{display:none}
+  .winter .tag{color:#521733!important}
+  #insideGame{position:fixed;inset:0;margin:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;height:100dvh;overflow:hidden;border:0;background:#26263c}
+  #insideGame::backdrop{background:#26263c}
+  #insideGame iframe{width:100%;height:100%;display:block;border:0}
+  html.playing,html.playing body{overflow:hidden}
+  @media(max-width:375px){nav button{font-size:10px;letter-spacing:0}.wrap{padding-inline:14px}}
 </style>
 </head>
 <body>
@@ -128,6 +138,7 @@
 
   <footer>Вопросы — <a href="#" id="contact">@irabolachkova</a></footer>
 </div>
+<dialog id="insideGame" aria-label="The Last Letter"></dialog>
 <div class="toast" id="toast"></div>
 <div class="viewer" id="viewer"><img alt=""></div>
 
@@ -136,6 +147,13 @@ const CONTACT = "irabolachkova";
 
 // Бесплатные игры — со ссылкой. Платные — БЕЗ ссылки: её присылает Ирина после оплаты.
 const GAMES = [
+  { title:"The Last Letter", sub:"новогодний подарок", price:0,
+    url:"./the-last-letter/", inCatalog:true,
+    shots:["./the-last-letter/lane-pixel.png"],
+    hook:"До полуночи 18 минут. На ступеньках шотландской почты лежит письмо. Снег размыл адрес. Найдёте того, кто его ждёт?",
+    facts:["English A1–B2+","перевод RU","5 финалов"],
+    more:["Включите звук и откройте конверт. В Фирвике уже зажглись окна, а в пекарне ещё тепло. Кого вы спросите о письме?",
+      ["Для A1–A2 есть короткие фразы, для B1–B2+ — полная история","Без таймера. Можно сменить уровень и включить перевод прямо во время игры","В конце вас ждёт открытка. Играть можно без регистрации и записи на уроки"]] },
   { title:"Последний сеанс", sub:"детектив на двоих", ru:true, price:0,
     url:"https://posledniy-seans-mayak.irabolachkova.chatgpt.site",
     shots:["https://posledniy-seans-mayak.irabolachkova.chatgpt.site/assets/hero.webp"],
@@ -269,11 +287,12 @@ function render(list, el, kind){
                + (it.ru ? `<span class="tag ru">на русском</span>` : ""));
     const gal = it.shots ? `<div class="gal${it.portraits?" portraits":""}">${it.shots.map(s=>`<img loading="lazy" src="${esc(s)}" alt="">`).join("")}</div>` : "";
     const [p, list2] = it.more || ["",[]];
-    const action = it.soon ? `<button class="btn" disabled style="opacity:.5">Скоро будет</button>` : free
+    const action = it.soon ? `<button class="btn" disabled style="opacity:.5">Скоро будет</button>` : it.inCatalog && free
+      ? `<a class="btn" data-inside href="${esc(it.url)}">Играть</a>` : free
       ? `<button class="btn" data-open="${esc(it.url)}">${it.btn||"Играть"}</button>`
       : `<button class="btn" data-buy="${esc(it.title+(it.sub&&kind==="materials"?" — "+it.sub:""))}">${kind==="lessons"?"Записаться":"Купить"}</button>`;
     const price = it.soon ? `<span class="price"></span>` : free ? `<span class="price">0 ₽</span>` : `<span class="price">${rub(it.price)} ₽${it.unit?`<small>${it.unit}</small>`:""}</span>`;
-    return `<article class="card${free?" free":""}">
+    return `<article class="card${free?" free":""}${it.inCatalog?" winter":""}">
       <span class="dot"></span>
       ${gal}
       <div class="tags">${tags}</div>
@@ -289,6 +308,35 @@ function render(list, el, kind){
 render(GAMES, document.getElementById("games"), "games");
 render(LESSONS, document.getElementById("lessons"), "lessons");
 render(MATERIALS, document.getElementById("materials"), "materials");
+
+// Open the local gift in the Mini App. The link still works without dialog support.
+const insideGame = document.getElementById("insideGame");
+const leaveGame = () => { if (insideGame.open) insideGame.close(); };
+let gameBack;
+insideGame.addEventListener("close", () => {
+  insideGame.replaceChildren();
+  document.documentElement.classList.remove("playing");
+  if (gameBack) { gameBack.offClick(leaveGame); gameBack.hide(); gameBack = null; }
+});
+window.addEventListener("message", e => {
+  if (e.origin === location.origin && e.source === insideGame.firstElementChild?.contentWindow && e.data === "iris-firwick:exit") leaveGame();
+});
+document.querySelector("a[data-inside]").addEventListener("click", e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !insideGame.showModal) return;
+  const frame = document.createElement("iframe");
+  frame.title = "The Last Letter";
+  frame.referrerPolicy = "no-referrer";
+  frame.src = e.currentTarget.href;
+  insideGame.replaceChildren(frame);
+  insideGame.showModal();
+  e.preventDefault();
+  document.documentElement.classList.add("playing");
+  if (tg?.BackButton && tg.isVersionAtLeast?.("6.1")) {
+    gameBack = tg.BackButton;
+    gameBack.onClick(leaveGame);
+    gameBack.show();
+  }
+});
 
 function toast(t){ const el=document.getElementById("toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("show"),3200); }
 function openChat(text){
@@ -330,6 +378,7 @@ document.addEventListener("click", e=>{
   const n = Math.round(Math.min(26, W/16));
   for(let i=0;i<n;i++) dots.push({x:Math.random()*W, y:Math.random()*H, r:5+Math.random()*7, v:.25+Math.random()*.45, w:Math.random()*6.28, a:.55+Math.random()*.4});
   function draw(){
+    if (insideGame.open) { requestAnimationFrame(draw); return; }
     x.clearRect(0,0,W,H);
     for(const d of dots){
       if(!still){ d.y+=d.v; d.w+=.01; if(d.y-d.r>H){ d.y=-d.r; d.x=Math.random()*W; } }
