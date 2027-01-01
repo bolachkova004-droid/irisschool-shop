@@ -112,6 +112,14 @@
   html.playing,html.playing body{overflow:hidden}
   @media(max-width:375px){nav button{font-size:10px;letter-spacing:0}.wrap{padding-inline:14px}}
 </style>
+<style>
+#games .card .dot{display:none}
+#games .card .gal.stage-posters{margin:-6px auto 16px;padding:0;max-width:365px;border-radius:16px}
+#games .card .gal.stage-posters img{flex:none;width:86%;min-width:0;height:auto;aspect-ratio:810/1146;object-fit:contain;image-rendering:auto}
+#games .card .gal.stage-posters img:only-child{width:100%}
+#games .poster-note{font-size:13px;font-weight:600;margin:-6px 0 14px;text-align:center}
+#games .more .gal{margin-top:15px}
+</style>
 </head>
 <body>
 <canvas id="snow"></canvas>
@@ -157,86 +165,86 @@ const CONTACT = "irabolachkova";
 
 // Бесплатные игры — со ссылкой. Платные — БЕЗ ссылки: её присылает Ирина после оплаты.
 const GAMES = [
-  { title:"The Last Letter", sub:"новогодний подарок", price:0,
+  { title:"The Last Letter", posters:["11"], sub:"новогодний подарок", price:0,
     url:"./the-last-letter/", inCatalog:true,
     shots:["./the-last-letter/lane-pixel.png"],
     hook:"До полуночи 18 минут. На ступеньках шотландской почты лежит письмо. Снег размыл адрес. Найдёте того, кто его ждёт?",
     facts:["English A1–B2+","перевод RU","5 финалов"],
     more:["Включите звук и откройте конверт. В Фирвике уже зажглись окна, а в пекарне ещё тепло. Кого вы спросите о письме?",
       ["Для A1–A2 есть короткие фразы, для B1–B2+ — полная история","Без таймера. Можно сменить уровень и включить перевод прямо во время игры","В конце вас ждёт открытка. Играть можно без регистрации и записи на уроки"]] },
-  { title:"Тропа к себе", sub:"лесная история", ru:true, price:0,
+  { title:"Тропа к себе", posters:["09"], sub:"лесная история", ru:true, price:0,
     url:"./tropa/", inCatalog:true, trail:true,
     shots:["./tropa/path.webp"],
     hook:"За лесом стоит дом, где вас ждёт письмо. Чтобы открыть дверь, соберите три знака. В каком порядке пойти к башне, мельнице и оранжерее, решать вам.",
     facts:["для одного","10–30 минут","9 головоломок"],
     more:["Возьмите фонарь и отправляйтесь в путь вместе с чёрным котом. С первой находкой на карте откроется Лунный пруд.",
       ["Два маршрута и отдельная ночная загадка у гостиницы","Можно брать подсказки, пропускать задания и возвращаться к ним","В финале вы получите письмо себе. Заметки сохраняются по желанию только в этом браузере"]] },
-  { title:"Полночь на двоих", sub:"новогодний рейс", ru:true, price:0,
+  { title:"Полночь на двоих", posters:["12"], sub:"новогодний рейс", ru:true, price:0,
     url:"./midnight-duo/", inCatalog:true, duo:true,
     shots:["./midnight-duo/Polar.png"],
     hook:"Машинист ушёл за мандаринами, а у кота-проводника лапки. Садитесь за рычаги вдвоём и доведите поезд до полуночи.",
     facts:["для пары","один телефон","20–30 минут"],
     more:["Впереди семь остановок. Иногда придётся действовать одновременно, а иногда передавать телефон так, чтобы второй игрок не подсмотрел ответ.",
       ["Угадайте пароль по общему воспоминанию и разыграйте немое кино","Тайно выберите зимние свидания и узнайте, какие желания совпали","Под бой курантов откройте письма друг другу и сохраните общую открытку. Билет можно сохранить в браузере по желанию"]] },
-  { title:"Последний сеанс", sub:"детектив на двоих", ru:true, price:0,
+  { title:"Последний сеанс", posters:["13"], sub:"детектив на двоих", ru:true, price:0,
     url:"https://posledniy-seans-mayak.irabolachkova.chatgpt.site",
     shots:["https://posledniy-seans-mayak.irabolachkova.chatgpt.site/assets/hero.webp"],
     hook:"Вечер перед продажей кинотеатра. Владелец мёртв в архиве. В здании — шестеро, и у каждого была причина.",
     facts:["для двоих","30–45 минут","6 подозреваемых","бесплатно"],
     more:["Горный кинотеатр «Маяк», 7 ноября. Зрители помнят объявление в 23:14 — и вам предстоит понять, кому оно было выгодно. Это камерный детектив на один экран: садитесь рядом, спорьте, сверяйте версии.",
       ["Допрашивайте подозреваемых и предъявляйте им улики","Рассматривайте снимки: меняйте яркость, приближайте детали","Сверяйте показания по минутам на плане и хронологии","Идеально для вечера вдвоём — с партнёром, подругой или учеником"]] },
-  { title:"Между нами — два паруса", sub:"для пар", price:0,
+  { title:"Между нами — два паруса", posters:["08"], sub:"для пар", price:0,
     url:"https://mezhdu-nami-dva-parusa.irabolachkova.chatgpt.site",
     hook:"Игра для двоих. Пройдите её вместе: спорьте, решайте, доверяйте.",
     facts:["для пар","бесплатно"],
     more:["Бесплатная игра для двоих. Садитесь рядом и проходите вместе.",
       ["Бесплатно для всех пар","Играть можно в браузере, без установки"]] },
-  { title:"The Ravenhill Case", sub:"The Fourth Toll", price:0,
+  { title:"The Ravenhill Case", posters:["25"], sub:"The Fourth Toll", price:0,
     url:"https://bolachkova004-droid.github.io/ravenhill-case-final/",
     shots:["https://bolachkova004-droid.github.io/ravenhill-case-final/assets/cinematic-manor-clean-v12.jpg","https://bolachkova004-droid.github.io/ravenhill-case-final/assets/cinematic-hall-clean-v12.jpg","https://bolachkova004-droid.github.io/ravenhill-case-final/assets/case2-west-corridor.webp","https://bolachkova004-droid.github.io/ravenhill-case-final/assets/study.png","https://bolachkova004-droid.github.io/ravenhill-case-final/assets/elizabeth.png"],
     hook:"4:13 утра. Колокол без электричества звонит в четвёртый раз. Дело, которое считали закрытым, начинается заново.",
     facts:["на английском","10–20 мин глава","бесплатно"],
     more:["Кинематографичный детектив, где английский — это улика. Первый осмысленный выбор — уже через 90 секунд, а каждое решение меняет ход расследования.",
       ["После каждого ключевого шага видно, что именно изменилось в деле благодаря вашему английскому","Case English Kit: фразы, профиль подозреваемого и доказательства","Личный разбор в конце — что получилось и что подтянуть","Лучший способ понять, как я учу: попробуйте до первой покупки"]] },
-  { title:"The Empty Frame", sub:"пустая рама", price:0, soon:true,
+  { title:"The Empty Frame", posters:["05"], sub:"пустая рама", price:0, soon:true,
     shots:["empty-frame-cover.webp"],
     hook:"Из музея пропала картина «Синяя птица». Инспектор заболел — дело ваше. Первое расследование для тех, кто только начинает.",
     facts:["English A1–A2","или на русском","≈ 15 минут","бесплатно"],
     more:["Короткий детектив, с которого удобно начать. Можно играть на английском или полностью на русском. В английской версии — простые фразы, перевод любого слова по нажатию и кнопка «RU» под каждым текстом. Вы осматриваете галерею, кафе и мастерскую, допрашиваете подозреваемых и открываете замки маленькими задачками по грамматике.",
       ["Иллюстрированные сцены: нажимайте на предметы, чтобы их осмотреть","Каждое трудное слово переводится одним касанием и сохраняется в ваш словарик","Замки открываются правильной формой глагола — грамматика без скучных упражнений","В конце вы называете виновного и доказываете вину уликами","Подходит, даже если английский на уровне «читаю со словарём»"]] },
-  { title:"Midnight at Frostwood", sub:"новогоднее дело", price:390, soon:true,
+  { title:"Midnight at Frostwood", posters:["06"], sub:"новогоднее дело", price:390, soon:true,
     shots:["frostwood-cover.webp"],
     hook:"31 декабря, 23:00. Из горного отеля пропала столетняя Золотая звезда для ёлки. У вас ровно час — до боя курантов.",
     facts:["English A2","или на русском","≈ 25 минут","часы тикают"],
     more:["Праздничный детектив в заснеженном отеле: камин, имбирное печенье, писательница с подозрительными черновиками и управляющий, который слишком много улыбается. Каждое действие отнимает минуты — успейте найти звезду до полуночи. Играть можно на английском или полностью на русском.",
       ["Иллюстрированные сцены, герои с характером, звуки и анимации","Пять мест, четверо героев и следы на свежем снегу","Перевод слов по нажатию и кнопка «RU» под каждым текстом","Грамматические замки: will, Past Simple, неправильные глаголы","Идеальный подарок к Новому году — себе или ученику"]] },
-  { title:"Блуждающий книжный", sub:"игра", price:390,
+  { title:"Блуждающий книжный", posters:["21"], sub:"игра", price:390,
     hook:"Новая игра.",
     facts:["новинка"],
     more:["Подробности о сюжете — в чате с автором.",[]] },
-  { title:"Зимнее бюро 2027", sub:"игра", price:490,
+  { title:"Зимнее бюро 2027", posters:["10"], sub:"игра", price:490,
     hook:"Новая игра.",
     facts:["новинка"],
     more:["Подробности о сюжете — в чате с автором.",[]] },
-  { title:"Evervale", sub:"женщина без лица", price:490,
+  { title:"Evervale", posters:["24"], sub:"женщина без лица", price:490,
     shots:["https://bolachkova004-droid.github.io/evervale/assets/evervale-fd727415597c12e8.webp","https://bolachkova004-droid.github.io/evervale/assets/scenes/unwritten.webp","https://bolachkova004-droid.github.io/evervale/assets/scenes/mirror.webp","https://bolachkova004-droid.github.io/evervale/assets/evervale-eb8ce15413442cc0.webp"],
     hook:"«Её нашли в квартире №17. Согласно архиву, она никогда не существовала».",
     facts:["на английском","уровень A2 с поддержкой","мистический детектив"],
     more:["Вы — архивист Хроникального общества. Осматриваете комнаты, собираете улики, читаете чужие записки и решаете, кому из соседей можно верить. А кому — нельзя ни в коем случае.",
       ["История, ради которой хочется прочитать ещё одну записку на английском — из любопытства, а не по обязанности","Уровень A2 с подсказками: подойдёт, даже если английский «застрял»","Выбираете своего хранителя-архивиста — у каждого свой взгляд на дело","Атмосфера: старый дом, туман, тайна, которой нет в документах"]] },
-  { title:"Лисья Гавань", sub:"вторая сторона тишины", ru:true, price:590,
+  { title:"Лисья Гавань", posters:["32"], sub:"вторая сторона тишины", ru:true, price:590,
     shots:["https://lisya-gavan-letters.irabolachkova.chatgpt.site/assets/case2/frames/arrival.webp","https://lisya-gavan-letters.irabolachkova.chatgpt.site/assets/square.webp","https://lisya-gavan-letters.irabolachkova.chatgpt.site/assets/cafe.webp","https://lisya-gavan-letters.irabolachkova.chatgpt.site/assets/library.webp","https://lisya-gavan-letters.irabolachkova.chatgpt.site/assets/tower.webp"],
     hook:"В 18:42 в городе погас свет. Через две минуты ударил колокол. Но башня не могла звонить.",
     facts:["на русском","4 главы","11 мест","14 загадок","играть без интернета"],
     more:["Варя не пришла к чаю и оставила вам конверт. Маленький портовый город под дождём, восемь горожан — и у каждого свой секрет. Классический детектив в духе любимых квестов детства: спокойный, атмосферный, без спешки.",
       ["8 собеседников, которые умеют недоговаривать","14 загадок и улик, которые складываются в одну картину","Можно скачать и играть без сети — в дороге, в отпуске, в поезде","Дождь умеет хранить секреты. Люди — не всегда"]] },
-  { title:"Истории в дорогу", sub:"шесть дел в одном", ru:true, price:690,
+  { title:"Истории в дорогу", posters:["road","04","18","19","17","32","02"], sub:"шесть дел в одном", ru:true, price:690,
     shots:["https://games-8.netlify.app/covers/train.webp","https://games-8.netlify.app/covers/tide.webp","https://games-8.netlify.app/covers/garden.webp","https://games-8.netlify.app/covers/lisya2.jpg"],
     hook:"Пока поезд идёт, тайна остаётся. Шесть детективов, которые можно взять с собой и играть без сети.",
     facts:["на русском","6 историй","90+ головоломок","офлайн"],
     more:["Личная коллекция детективов для поездок, вечеров и отпусков. Скачали один раз — и картинки, звуки и видео остаются на телефоне. Прервались на чай — вернулись к той же зацепке.",
       ["«Серебряная лань» — пустое купе, лишняя фигура в зеркале и ночной поезд через Шотландию","«Дом на отмели» — брат наследницы исчезает перед продажей островного отеля","«Зимний сад для двоих» — тайна, поддельные письма и разговор, которого не было семь лет","«Лисья Гавань II: Призрак маяка», «Лисья Гавань» и «Письма без подписи» — три дела в одном городе","Два уровня сложности в каждой истории"]] },
-  { title:"Linguapolis Life", sub:"английский как игра", price:990, portraits:true,
+  { title:"Linguapolis Life", posters:["life"], sub:"английский как игра", price:990, portraits:true,
     shots:["https://bolachkova004-droid.github.io/linguapolisprogramme/assets/mentor/irene-thumb.webp","https://bolachkova004-droid.github.io/linguapolisprogramme/assets/avatars-realistic/nova.webp","https://bolachkova004-droid.github.io/linguapolisprogramme/assets/avatars-realistic/kai.webp","https://bolachkova004-droid.github.io/linguapolisprogramme/assets/avatars-realistic/aria.webp"],
     hook:"Прокачивайте английский как навык персонажа — с уровнями, наградами и сериями дней.",
     facts:["тренажёр","XP и уровни","ежедневные задания","личный аватар"],
@@ -310,6 +318,7 @@ function render(list, el, kind){
     const tags = it.soon ? `<span class="tag">скоро</span>` : ((free ? `<span class="tag">бесплатно</span>` : `<span class="tag">${{games:"игра",lessons:"урок",materials:"тетрадь"}[kind]}</span>`)
                + (it.ru ? `<span class="tag ru">на русском</span>` : ""));
     const gal = it.shots ? `<div class="gal${it.portraits?" portraits":""}">${it.shots.map(s=>`<img loading="lazy" src="${esc(s)}" alt="">`).join("")}</div>` : "";
+    const posters = it.posters ? `<div class="gal stage-posters">${it.posters.map((id,j)=>`<img loading="${idx===0?'eager':'lazy'}" decoding="async" width="810" height="1146" src="./covers/iris-stage/${id}.webp" alt="Афиша · ${esc(j?['','Серебряная лань','Дом на отмели','Зимний сад для двоих','Лисья Гавань II — Призрак маяка','Лисья Гавань — Вторая сторона тишины','Письма без подписи'][j]:it.title)}">`).join("")}</div>${it.posters.length>1?'<p class="poster-note">Листайте, чтобы увидеть все шесть дел →</p>':''}` : "";
     const [p, list2] = it.more || ["",[]];
     const action = it.soon ? `<button class="btn" disabled style="opacity:.5">Скоро будет</button>` : it.inCatalog && free
       ? `<a class="btn" data-inside="${esc(it.title)}" data-game="${it.duo?"iris-duo":it.trail?"iris-tropa":"iris-firwick"}" href="${esc(it.url)}">Играть</a>` : free
@@ -318,12 +327,12 @@ function render(list, el, kind){
     const price = it.soon ? `<span class="price"></span>` : free ? `<span class="price">0 ₽</span>` : `<span class="price">${rub(it.price)} ₽${it.unit?`<small>${it.unit}</small>`:""}</span>`;
     return `<article class="card${free?" free":""}${it.duo?" winter duo":it.trail?" winter trail":it.inCatalog?" winter":""}">
       <span class="dot"></span>
-      ${gal}
+      ${posters || gal}
       <div class="tags">${tags}</div>
       <h2>${esc(it.title)}${it.sub?`<span class="sub">${esc(it.sub)}</span>`:""}</h2>
       <p class="hook">${esc(it.hook)}</p>
       <div class="facts">${(it.facts||[]).map(f=>`<span class="fact">${esc(f)}</span>`).join("")}</div>
-      <div class="more"><p>${esc(p)}</p><ul>${list2.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div>
+      <div class="more"><p>${esc(p)}</p><ul>${list2.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>${posters ? gal : ""}</div>
       <button class="toggle" data-more>Подробнее</button>
       <div class="row">${price}${action}</div>
     </article>`;
